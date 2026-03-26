@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --bg:        #2b3020;
+  --bg-deep:   #1e231a;
+  --surface:   #323828;
+  --surface2:  #3a4030;
+  --tan:       #9a8c6a;
+  --tan-dim:   #6a5e44;
+  --sand:      #c2b48a;
+  --rust:      #8a5a2a;
+  --amber:     #d49a3a;
+  --text:      #b2aa8a;
+  --text-dim:  #706858;
+  --text-muted:#4a4438;
+  --border:    rgba(154,140,106,0.28);
+  --border2:   rgba(154,140,106,0.14);
+  --rec:       #b84a2a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse 300px 200px at 5%   15%, rgba(20,24,14,0.9)  0%, transparent 100%),
+    radial-gradient(ellipse 400px 250px at 80%  5%,  rgba(15,18,10,0.85) 0%, transparent 100%),
+    radial-gradient(ellipse 250px 350px at 60%  75%, rgba(24,28,16,0.8)  0%, transparent 100%),
+    radial-gradient(ellipse 350px 180px at 20%  90%, rgba(18,22,12,0.85) 0%, transparent 100%),
+    radial-gradient(ellipse 200px 300px at 95%  55%, rgba(12,16,8,0.8)   0%, transparent 100%),
+    repeating-linear-gradient(0deg,  transparent, transparent 44px, rgba(100,90,60,0.05) 44px, rgba(100,90,60,0.05) 45px),
+    repeating-linear-gradient(90deg, transparent, transparent 44px, rgba(100,90,60,0.05) 44px, rgba(100,90,60,0.05) 45px);
+  color: var(--text);
+  font-family: 'Share Tech Mono', monospace;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: fit-content;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: rgba(28,32,20,0.7);
+  border: 1px solid var(--border);
+  position: relative;
+  backdrop-filter: blur(2px);
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 22px;
+  height: 22px;
+  border-top: 1px solid var(--tan);
+  border-left: 1px solid var(--tan);
+}
+
+.container::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 22px;
+  height: 22px;
+  border-bottom: 1px solid var(--tan);
+  border-right: 1px solid var(--tan);
+}
+
+.streams {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.stream-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+.stream-tag {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  padding: 5px 12px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--tan-dim);
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stream-tag .rec-area {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--rec);
+  font-size: 0.62rem;
+}
+
+.rec-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rec);
+  animation: blink 1s infinite;
+}
+
+/* birleşik frame: 1280x480 */
+.stream-box {
+  position: relative;
+  background: #0e1009;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  line-height: 0;
+  width: 1280px;
+  height: 480px;
+}
+
+.stream-box img {
+  width: 1280px;
+  height: 480px;
+  display: block;
+  object-fit: fill;
+}
+
+.stream-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(8,12,4,0.5) 100%);
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  z-index: 10;
+}
+
+.corner.tl {
+  top: 6px;
+  left: 6px;
+  border-top: 1px solid var(--tan-dim);
+  border-left: 1px solid var(--tan-dim);
+}
+
+.corner.tr {
+  top: 6px;
+  right: 6px;
+  border-top: 1px solid var(--tan-dim);
+  border-right: 1px solid var(--tan-dim);
+}
+
+.corner.bl {
+  bottom: 6px;
+  left: 6px;
+  border-bottom: 1px solid var(--tan-dim);
+  border-left: 1px solid var(--tan-dim);
+}
+
+.corner.br {
+  bottom: 6px;
+  right: 6px;
+  border-bottom: 1px solid var(--tan-dim);
+  border-right: 1px solid var(--tan-dim);
+}
+
+.control-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  gap: 16px;
+}
+
+.btn-frame {
+  padding: 10px 32px;
+  background: transparent;
+  border: 1px solid var(--tan);
+  color: var(--tan);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.btn-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--tan);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s ease;
+  z-index: 0;
+}
+
+.btn-frame:hover::after {
+  transform: scaleX(1);
+}
+
+.btn-frame:hover {
+  color: var(--bg-deep);
+}
+
+.btn-frame span {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+

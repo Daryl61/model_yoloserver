@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tekom</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='tekom.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ÇİFT STREAM -->
+  <div class="streams">
+    <div class="stream-col">
+
+      <div class="stream-tag">
+        <span class="rec-area"><span class="rec-dot"></span>HAM Görüntü</span>
+        <span class="rec-area"><span class="rec-dot"></span>Modellenmiş Görüntü</span>
+      </div>
+
+      <div class="stream-box">
+        <img id="stream-model" src="/video_feed" alt="Model Görüntüsü" width="1280" height="480"/>
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- KONTROL BANDI -->
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+
+    <!-- Sol: Logo -->
+    <img src="{{ url_for('static', filename='tekom1.png') }}" alt="Tekom Logo" height="48">
+
+    <!-- Sağ: Buton -->
+    <button class="btn-frame" onclick="take_capture()">
+      <span>FRAME AL</span>
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+  /* ── FRAME CAPTURE ── */
+  function take_capture() {
+    fetch("/captures", { method: "POST" });
+  }
+
+  /* ── STREAM RECONNECT ── */
+  function reconnect(el, src) {
+    if (!el) return;
+    el.onerror = function () {
+      setTimeout(() => { el.src = src + "?" + Date.now(); }, 2000);
+    };
+  }
+  reconnect(document.getElementById("stream-model"), "/video_feed");
+
+  /* ── PANEL SEÇİMİ ── */
+  function selectPanel(el) {
+    document.querySelectorAll(".cpanel").forEach(p => p.classList.remove("actisssssssssssssssve"));
+    el.classList.add("active");
+  }
+</script>
+
+</body>
+</html>
